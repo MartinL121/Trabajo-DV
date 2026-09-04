@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://djmwjvcoe2kg4"]
+
+[ext_resource type="Script" uid="uid://bny7pfgnvf5qs" path="res://Jugador.cs" id="1_16k11"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aib85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
+albedo_color = Color(0, 0.39999986, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aib85"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_aib85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4l30f"]
+albedo_color = Color(0, 0.4, 1, 1)
+
+[node name="Jugador" type="CharacterBody3D" unique_id=1116086683]
+script = ExtResource("1_16k11")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1733407090]
+mesh = SubResource("CapsuleMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1944634686]
+shape = SubResource("CapsuleShape3D_aib85")
+
+[node name="PivoteCamera" type="Node3D" parent="." unique_id=293812516]
+transform = Transform3D(1, 0, 0, 0, 0.9999993, 0.0012080508, 0, -0.0012080508, 0.9999993, 0, 1.5102544, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PivoteCamera" unique_id=1890118644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20305407, -0.20841031)
+
+[node name="Camera3D2" type="Camera3D" parent="PivoteCamera" unique_id=1402601746]
+transform = Transform3D(1, 0, 0, 0, 0.9407351, 0.33914244, 0, -0.33914244, 0.94073516, 0, 0.98079073, 2.1464171)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1262371811]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 1.4871558, 0)
+mesh = SubResource("SphereMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_4l30f")
