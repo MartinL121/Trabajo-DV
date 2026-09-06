@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://djmwjvcoe2kg4"]
+
+[ext_resource type="Script" uid="uid://bny7pfgnvf5qs" path="res://scripts/Jugador.cs" id="1_16k11"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aib85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
+albedo_color = Color(0, 0.39999986, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aib85"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_aib85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4l30f"]
+albedo_color = Color(0, 0.4, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_83bx5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pd7u1"]
+albedo_color = Color(0, 0.4, 1, 1)
+
+[node name="Jugador" type="CharacterBody3D" unique_id=1116086683]
+script = ExtResource("1_16k11")
+
+[node name="Torso" type="MeshInstance3D" parent="." unique_id=1733407090]
+mesh = SubResource("CapsuleMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_a0tk4")
+
+[node name="Colision_Torso" type="CollisionShape3D" parent="." unique_id=1944634686]
+shape = SubResource("CapsuleShape3D_aib85")
+
+[node name="PivoteCamera" type="Node3D" parent="." unique_id=293812516]
+transform = Transform3D(1, 0, 0, 0, 0.9999993, 0.0012080508, 0, -0.0012080508, 0.9999993, 0, 1.5102544, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PivoteCamera" unique_id=1890118644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01068759, -0.23429586)
+
+[node name="Camera3D2" type="Camera3D" parent="PivoteCamera" unique_id=1402601746]
+transform = Transform3D(1, 0, 0, 0, 0.9407351, 0.33914244, 0, -0.33914244, 0.94073516, 0, 0.98079073, 2.1464171)
+
+[node name="RayCastAtaque" type="RayCast3D" parent="PivoteCamera" unique_id=494187144]
+transform = Transform3D(1, 0, 0, 0, -0.086318605, -0.93107146, 0, 1.7022686, -0.04721275, 0, 0.00050604343, -0.41884875)
+
+[node name="Cabeza" type="MeshInstance3D" parent="." unique_id=1262371811]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 1.4871558, 0)
+mesh = SubResource("SphereMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_4l30f")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1625989249]
+transform = Transform3D(0.99997777, 0.00012287343, 0.0066666272, -7.30223e-05, 0.99997205, -0.007481388, -0.0066673593, 0.007480735, 0.9999498, 0.6643412, 0.65849173, 0)
+
+[node name="Brazo" type="MeshInstance3D" parent="Node3D" unique_id=300611867]
+transform = Transform3D(0.35801795, 0, 1.1641532e-10, -1.8189894e-12, 0.22654109, -0.38113847, 2.3283064e-10, 0.6087331, 0.14184128, 0.10268092, -0.14519799, -0.54282826)
+mesh = SubResource("CapsuleMesh_83bx5")
+surface_material_override/0 = SubResource("StandardMaterial3D_pd7u1")

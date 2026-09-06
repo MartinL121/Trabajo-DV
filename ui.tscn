@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bgycrxoo24vkj"]
+
+[ext_resource type="Script" uid="uid://ggdju1y37mb0" path="res://scripts/Ui.cs" id="1_fyqef"]
+[ext_resource type="Texture2D" uid="uid://bp1ktucyvev8b" path="res://Textures/moriste_2.png" id="2_27fn8"]
+[ext_resource type="Texture2D" uid="uid://cuy7yfbxf6abx" path="res://Textures/peligro_texture.png" id="2_m6e0p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fyqef"]
+font_size = 24
+font_color = Color(1, 0.81666666, 0, 1)
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 0.5137255)
+shadow_offset = Vector2(2, 2)
+
+[node name="UI" type="Control" unique_id=1646844414]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fyqef")
+
+[node name="Moriste2" type="Sprite2D" parent="." unique_id=1466644682]
+visible = false
+position = Vector2(581, 381.625)
+scale = Vector2(0.58300006, 0.5813751)
+texture = ExtResource("2_27fn8")
+
+[node name="PeligroTexture" type="Sprite2D" parent="." unique_id=501335381]
+position = Vector2(576.5, 325)
+scale = Vector2(0.5835, 0.331)
+texture = ExtResource("2_m6e0p")
+
+[node name="HP" type="Label" parent="." unique_id=1888358276]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 588.0
+offset_right = 291.0
+offset_bottom = 645.0
+text = "Si ves esto algo salio mal"
+label_settings = SubResource("LabelSettings_fyqef")

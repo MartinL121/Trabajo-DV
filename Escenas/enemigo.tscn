@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cfh3ysi77f4jj"]
+
+[ext_resource type="Script" uid="uid://n1u3885ac2g1" path="res://scripts/Enemigo.cs" id="1_x0nhg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aib85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omvyu"]
+albedo_color = Color(1, 0.23921569, 0.23921569, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aib85"]
+radius = 0.50390625
+height = 2.9990146
+
+[sub_resource type="SphereMesh" id="SphereMesh_aib85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16k11"]
+albedo_color = Color(1, 0.24000001, 0.24000001, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aib85"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aib85"]
+height = 2.9519043
+radius = 2.1376953
+
+[sub_resource type="TorusMesh" id="TorusMesh_aib85"]
+inner_radius = 0.909
+outer_radius = 0.99
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4l30f"]
+transparency = 1
+albedo_color = Color(1, 0.19999999, 0.19999999, 0.09803922)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4l30f"]
+height = 6.6586
+radius = 6.1069336
+
+[node name="Enemigo" type="CharacterBody3D" unique_id=1116086683]
+script = ExtResource("1_x0nhg")
+
+[node name="Torso" type="MeshInstance3D" parent="." unique_id=1733407090]
+mesh = SubResource("CapsuleMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_omvyu")
+
+[node name="Colision_Torso" type="CollisionShape3D" parent="." unique_id=1944634686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4596547, 0)
+shape = SubResource("CapsuleShape3D_aib85")
+
+[node name="Cabeza" type="MeshInstance3D" parent="." unique_id=1262371811]
+transform = Transform3D(0.9, 0, 0, 0, 0.8999999, 0.00025053974, 0, -0.00025053974, 0.8999999, 0, 1.4871558, 0)
+mesh = SubResource("SphereMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_16k11")
+
+[node name="Mirar" type="MeshInstance3D" parent="Cabeza" unique_id=2055596287]
+transform = Transform3D(0.6489005, 0, 0, 0, 0.30057454, -0.022088487, 0, 0.05574423, 0.11910179, 0, 0.1131382, -0.45167488)
+mesh = SubResource("SphereMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_aib85")
+
+[node name="AreaAtaque" type="Area3D" parent="." unique_id=681604481]
+
+[node name="Exito" type="CollisionShape3D" parent="AreaAtaque" unique_id=1643499736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47595215, 0)
+shape = SubResource("CylinderShape3D_aib85")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AreaAtaque" unique_id=1675587007]
+transform = Transform3D(2.164368, 0, 0, 0, 1, 0, 0, 0, 2.1627645, 0, 0.8327017, 0)
+mesh = SubResource("TorusMesh_aib85")
+surface_material_override/0 = SubResource("StandardMaterial3D_4l30f")
+
+[node name="AreaHostil" type="Area3D" parent="." unique_id=1847479460]
+
+[node name="Fallo" type="CollisionShape3D" parent="AreaHostil" unique_id=1615328713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86798334, 0)
+shape = SubResource("CylinderShape3D_4l30f")
+
+[node name="Vida" type="Label3D" parent="." unique_id=1871068890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4595218, 0)
+billboard = 1
+text = "Enemigo"
