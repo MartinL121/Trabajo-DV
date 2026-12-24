@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Data.Common;
 
 public partial class Jugador : CharacterBody3D
 {
@@ -9,6 +10,10 @@ public partial class Jugador : CharacterBody3D
 	[Export] public int danio = 25;
 	[Signal] public delegate void VidaCambiadaEventHandler(int vidaAcual);
 	public int jugador_vida = 100;
+	private bool puedeAtacar = true;
+	private AnimationPlayer putazo;
+	private float esperaGolpe = 0.1f;
+	private float cooldownGolpe = 0.4f;
 	
 	private RayCast3D rayCastAtaque;
 	public float Gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
@@ -32,8 +37,9 @@ public partial class Jugador : CharacterBody3D
 		_camera = GetNode<Camera3D>("PivoteCamera/Camera3D");
 		_camera2 = GetNode<Camera3D>("PivoteCamera/Camera3D2");
 		rayCastAtaque =GetNode<RayCast3D>("PivoteCamera/RayCastAtaque");
-
+		putazo = GetNode<AnimationPlayer>("AnimationPlayer");
 		_camera.MakeCurrent();
+		putazo.AnimationFinished += Finputazo;
 	}
 
 	public void recibir_Danio(int cantidad)
@@ -50,6 +56,7 @@ public partial class Jugador : CharacterBody3D
 		}
 		if(@event.IsActionPressed("ataque"))
 		{
+			
 			Atacar();
 		}
 	}
@@ -136,13 +143,28 @@ public partial class Jugador : CharacterBody3D
 		//}
 
 		// Liberar ratón con Escape
-		if (Input.IsActionJustPressed("ui_cancel"))
+		
+	}
+
+
+	private void Finputazo (StringName animName)
+	{
+		if (animName == "golpe")
 		{
-			Input.MouseMode = Input.MouseModeEnum.Visible;
+			puedeAtacar = true;
 		}
 	}
-	private void Atacar()
+	private async void Atacar()
 	{
+		if (!puedeAtacar)
+		{
+			return;
+		}
+
+		puedeAtacar = false;
+
+		putazo.Play("golpe");
+
 		if (!rayCastAtaque.IsColliding())
 		{
 			return;
@@ -150,6 +172,10 @@ public partial class Jugador : CharacterBody3D
 		GodotObject objetoGolpeado = rayCastAtaque.GetCollider();
 		if(objetoGolpeado is Enemigo enemigo)
 		{
+			/*putazo.Play("golpe");
+			await ToSignal(
+            GetTree().CreateTimer(esperaGolpe),SceneTreeTimer.SignalName.Timeout
+        );*/
 			enemigo.RecibirDanio(danio);
 		}
 	}

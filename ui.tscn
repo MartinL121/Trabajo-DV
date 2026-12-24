@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ggdju1y37mb0" path="res://scripts/Ui.cs" id="1_fyqef"]
 [ext_resource type="Texture2D" uid="uid://bp1ktucyvev8b" path="res://Textures/moriste_2.png" id="2_27fn8"]
 [ext_resource type="Texture2D" uid="uid://cuy7yfbxf6abx" path="res://Textures/peligro_texture.png" id="2_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://bx0k5tssacivr" path="res://Textures/ganaste.png" id="4_nltto"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fyqef"]
 font_size = 24
@@ -10,6 +11,123 @@ font_color = Color(1, 0.81666666, 0, 1)
 shadow_size = 11
 shadow_color = Color(0, 0, 0, 0.5137255)
 shadow_offset = Vector2(2, 2)
+
+[sub_resource type="FontFile" id="FontFile_djr45"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/30/0/ascent = 0.0
+cache/0/30/0/descent = 0.0
+cache/0/30/0/underline_position = 0.0
+cache/0/30/0/underline_thickness = 0.0
+cache/0/30/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4l30f"]
+font = SubResource("FontFile_djr45")
+font_size = 30
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 19
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontFile" id="FontFile_4l30f"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/17/0/ascent = 0.0
+cache/0/17/0/descent = 0.0
+cache/0/17/0/underline_position = 0.0
+cache/0/17/0/underline_thickness = 0.0
+cache/0/17/0/scale = 1.0
+cache/0/18/0/ascent = 0.0
+cache/0/18/0/descent = 0.0
+cache/0/18/0/underline_position = 0.0
+cache/0/18/0/underline_thickness = 0.0
+cache/0/18/0/scale = 1.0
+cache/0/19/0/ascent = 0.0
+cache/0/19/0/descent = 0.0
+cache/0/19/0/underline_position = 0.0
+cache/0/19/0/underline_thickness = 0.0
+cache/0/19/0/scale = 1.0
+cache/0/20/0/ascent = 0.0
+cache/0/20/0/descent = 0.0
+cache/0/20/0/underline_position = 0.0
+cache/0/20/0/underline_thickness = 0.0
+cache/0/20/0/scale = 1.0
+cache/0/21/0/ascent = 0.0
+cache/0/21/0/descent = 0.0
+cache/0/21/0/underline_position = 0.0
+cache/0/21/0/underline_thickness = 0.0
+cache/0/21/0/scale = 1.0
+cache/0/22/0/ascent = 0.0
+cache/0/22/0/descent = 0.0
+cache/0/22/0/underline_position = 0.0
+cache/0/22/0/underline_thickness = 0.0
+cache/0/22/0/scale = 1.0
+cache/0/23/0/ascent = 0.0
+cache/0/23/0/descent = 0.0
+cache/0/23/0/underline_position = 0.0
+cache/0/23/0/underline_thickness = 0.0
+cache/0/23/0/scale = 1.0
+cache/0/24/0/ascent = 0.0
+cache/0/24/0/descent = 0.0
+cache/0/24/0/underline_position = 0.0
+cache/0/24/0/underline_thickness = 0.0
+cache/0/24/0/scale = 1.0
+cache/0/25/0/ascent = 0.0
+cache/0/25/0/descent = 0.0
+cache/0/25/0/underline_position = 0.0
+cache/0/25/0/underline_thickness = 0.0
+cache/0/25/0/scale = 1.0
+cache/0/26/0/ascent = 0.0
+cache/0/26/0/descent = 0.0
+cache/0/26/0/underline_position = 0.0
+cache/0/26/0/underline_thickness = 0.0
+cache/0/26/0/scale = 1.0
+cache/0/27/0/ascent = 0.0
+cache/0/27/0/descent = 0.0
+cache/0/27/0/underline_position = 0.0
+cache/0/27/0/underline_thickness = 0.0
+cache/0/27/0/scale = 1.0
+cache/0/28/0/ascent = 0.0
+cache/0/28/0/descent = 0.0
+cache/0/28/0/underline_position = 0.0
+cache/0/28/0/underline_thickness = 0.0
+cache/0/28/0/scale = 1.0
+cache/0/29/0/ascent = 0.0
+cache/0/29/0/descent = 0.0
+cache/0/29/0/underline_position = 0.0
+cache/0/29/0/underline_thickness = 0.0
+cache/0/29/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_aib85"]
+font = SubResource("FontFile_4l30f")
+font_size = 29
+font_color = Color(1, 0, 0, 1)
+shadow_size = 21
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="UI" type="Control" unique_id=1646844414]
 layout_mode = 3
@@ -21,6 +139,7 @@ offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fyqef")
+metadata/_edit_vertical_guides_ = [136.0]
 
 [node name="Moriste2" type="Sprite2D" parent="." unique_id=1466644682]
 visible = false
@@ -41,3 +160,30 @@ offset_right = 291.0
 offset_bottom = 645.0
 text = "Si ves esto algo salio mal"
 label_settings = SubResource("LabelSettings_fyqef")
+
+[node name="RestanteEnemigos" type="Label" parent="." unique_id=747824659]
+layout_mode = 0
+offset_left = 762.0
+offset_top = -3.0
+offset_right = 1254.0
+offset_bottom = 82.0
+text = "Enemigos restantes
+1"
+label_settings = SubResource("LabelSettings_4l30f")
+horizontal_alignment = 1
+
+[node name="Ganaste" type="Sprite2D" parent="." unique_id=1982909271]
+visible = false
+position = Vector2(577, 424)
+scale = Vector2(0.58199996, 0.51100004)
+texture = ExtResource("4_nltto")
+
+[node name="Reiniciar" type="Label" parent="." unique_id=974065362]
+visible = false
+layout_mode = 0
+offset_left = 309.0
+offset_top = 17.0
+offset_right = 776.0
+offset_bottom = 74.0
+text = "Presiona \"R\" para empezar de nuevo"
+label_settings = SubResource("LabelSettings_aib85")

@@ -38,6 +38,7 @@ radius = 6.1069336
 
 [node name="Enemigo" type="CharacterBody3D" unique_id=1116086683]
 script = ExtResource("1_x0nhg")
+cooldownAtaque = 0.7
 
 [node name="Torso" type="MeshInstance3D" parent="." unique_id=1733407090]
 mesh = SubResource("CapsuleMesh_aib85")
@@ -75,6 +76,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86798334, 0)
 shape = SubResource("CylinderShape3D_4l30f")
 
 [node name="Vida" type="Label3D" parent="." unique_id=1871068890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4595218, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2084901, -0.022180557)
 billboard = 1
 text = "Enemigo"

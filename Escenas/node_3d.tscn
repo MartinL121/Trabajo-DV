@@ -107,7 +107,7 @@ transform = Transform3D(-0.99994326, 0, 0.01065702, 0, 1, 0, -0.01065702, 0, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1, -29)
 
 [node name="Enemigo3" parent="Entidades" unique_id=914899581 instance=ExtResource("4_xgexu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 12, -26)
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, -20, 12, -25)
 
 [node name="Enemigo4" parent="Entidades" unique_id=1546662766 instance=ExtResource("4_xgexu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 12, 21)
@@ -212,7 +212,7 @@ transform = Transform3D(2.5076558e-13, -20.642797, -5.2218216e-08, 2.3792636e-06
 transform = Transform3D(3.5486934, -3.4225404, -1.581414e-07, 4.7830355e-07, -2.1157206e-07, 1.1946139, -3.5486932, -3.4225402, 8.4293674e-08, -26.825205, 5.4381967, -18.920895)
 
 [node name="Estructura40" parent="Node3D" unique_id=54073973 instance=ExtResource("6_hbdb7")]
-transform = Transform3D(3.5486934, -3.4225404, -1.581414e-07, 4.7830355e-07, -2.1157206e-07, 1.1946139, -3.5486932, -3.4225402, 8.4293674e-08, -19.628223, 10.438196, -25.816336)
+transform = Transform3D(3.5486934, -3.4225404, -1.581414e-07, 4.7830355e-07, -2.1157206e-07, 1.1946139, -3.5486932, -3.4225402, 8.4293674e-08, -20.628223, 10.438196, -24.816336)
 
 [node name="Estructura33" parent="Node3D" unique_id=1367737110 instance=ExtResource("6_hbdb7")]
 transform = Transform3D(8.7281796e-07, 0, 1.1946139, 0, 7.644001, 0, -9.15806, 0, 1.714275e-07, 18.517767, 4.637, -34.91899)

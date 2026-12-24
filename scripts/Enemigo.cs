@@ -2,7 +2,6 @@ using Godot;
 using System;
 using System.Collections;
 using System.Runtime.CompilerServices;
-
 public partial class Enemigo : CharacterBody3D
 {
     private Area3D areaAtaque;
@@ -14,8 +13,10 @@ public partial class Enemigo : CharacterBody3D
     private Label3D vidaLabel;
     private MeshInstance3D cabeza;
     private Jugador jugador;
+    private Ui ui;
     [Export] private float cooldownAtaque = 1.5f;
     [Export] private int danio=20;
+
     public override void _Ready()
     {
         areaAtaque = GetNode<Area3D>("AreaAtaque");
@@ -24,7 +25,7 @@ public partial class Enemigo : CharacterBody3D
         vidaLabel = GetNode<Label3D>("Vida");
         cabeza = GetNode<MeshInstance3D>("Cabeza");
         jugador = GetNode<Jugador>("../Jugador");
-        GD.Print(jugador);
+        ui = GetNode<Ui>("../../CanvasLayer/UI");
         areaHostil.BodyEntered += EnRango;
         areaHostil.BodyExited += NoRango;
     }
@@ -120,6 +121,7 @@ public partial class Enemigo : CharacterBody3D
     }
     private void Morir()
     {
+        ui.enemigos_vivos -= 1;
         QueueFree();
     }
 }
